@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Américas">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#3B82F6">
+    <title>Sistema Financeiro de Américas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .mobile-stack {
+                flex-direction: column !important;
+            }
+            .mobile-full {
+                width: 100% !important;
+            }
+            .mobile-text-sm {
+                font-size: 0.875rem !important;
+            }
+            .mobile-p-2 {
+                padding: 0.5rem !important;
+            }
+            .mobile-gap-2 {
+                gap: 0.5rem !important;
+            }
+            .mobile-hidden {
+                display: none !important;
+            }
+            
+            /* Mobile specific layouts */
+            .mobile-single-col {
+                grid-template-columns: 1fr !important;
+            }
+            
+            /* Larger text for mobile */
+            .mobile-text-base {
+                font-size: 1rem !important;
+            }
+            
+            /* Better spacing on mobile */
+            .mobile-px-3 {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+            
+            .mobile-py-2 {
+                padding-top: 0.5rem !important;
+                padding-bottom: 0.5rem !important;
+            }
+            
+            /* Mobile container padding */
+            .mobile-container {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+        }
+        
+        /* Touch-friendly buttons - increased size for mobile */
+        .touch-button {
+            min-height: 48px;
+            min-width: 48px;
+            font-size: 16px; /* Prevents zoom on iOS */
+        }
+        
+        /* Better mobile scrolling */
+        .mobile-scroll {
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Prevent zoom on inputs for iOS */
+        input, select, textarea {
+            font-size: 16px;
+        }
+        
+        /* Mobile viewport fixes */
+        html {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        
+        /* Better mobile tap targets */
+        button, a, input, select, textarea {
+            -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+        }
+        
+        /* Mobile safe areas */
+        @supports (padding: max(0px)) {
+            .mobile-safe-area {
+                padding-left: max(1rem, env(safe-area-inset-left));
+                padding-right: max(1rem, env(safe-area-inset-right));
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b-4 border-blue-500">
+        <div class="container mx-auto px-4 py-3 md:px-6 md:py-4">
+            <div class="flex items-center justify-between mobile-stack mobile-gap-2">
+                <div class="flex items-center space-x-2 md:space-x-3 mobile-full">
+                    <div class="bg-blue-500 text-white p-2 rounded-lg">
+                        <svg class="w-6 h-6 md:w-8 md:h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/>
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg md:text-2xl font-bold text-gray-800">Sistema Financeiro de Américas</h1>
+                    </div>
+                </div>
+                <div class="text-right mobile-full">
+                    <p class="text-xs md:text-sm text-gray-600">Bem-vindo, Professor</p>
+                    <p class="text-xs text-gray-500" id="currentDate"></p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-3 py-3 md:px-6 md:py-8 mobile-safe-area">
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-lg shadow-md mb-3 md:mb-8">
+            <div class="flex border-b">
+                <button onclick="showTab('students')" id="studentsTab" class="flex-1 px-2 py-4 md:px-6 md:py-4 text-blue-600 border-b-2 border-blue-600 font-medium flex items-center justify-center space-x-1 md:space-x-2 touch-button">
+                    <svg class="w-4 h-4 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <!-- Menino -->
+                        <circle cx="7" cy="5" r="2.5" fill="currentColor"/>
+                        <path d="M7 8.5c-2.5 0-4.5 2-4.5 4.5v6h9v-6c0-2.5-2-4.5-4.5-4.5z" fill="currentColor"/>
+                        <!-- Menina -->
+                        <circle cx="17" cy="5" r="2.5" fill="currentColor"/>
+                        <path d="M17 8.5c-2.5 0-4.5 2-4.5 4.5v6h9v-6c0-2.5-2-4.5-4.5-4.5z" fill="currentColor"/>
+                        <!-- Detalhes do cabelo da menina -->
+                        <path d="M15.5 4c0-1 1-2 1.5-2s1.5 1 1.5 2" stroke="currentColor" stroke-width="0.5" fill="none"/>
+                    </svg>
+                    <span class="text-sm md:text-base">Alunos</span>
+                </button>
+                <button onclick="showTab('grades')" id="gradesTab" class="flex-1 px-2 py-4 md:px-6 md:py-4 text-gray-600 hover:text-blue-600 font-medium flex items-center justify-center space-x-1 md:space-x-2 touch-button">
+                    <svg class="w-4 h-4 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-sm md:text-base">Pontos de Américas</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Students Tab -->
+        <div id="studentsContent" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-8 mobile-single-col">
+                <!-- Add Student Form -->
+                <div class="bg-white rounded-lg shadow-md p-3 md:p-6 mobile-px-3">
+                    <h2 class="text-base md:text-xl font-bold text-gray-800 mb-3 md:mb-6 flex items-center mobile-text-base">
+                        <span class="bg-green-100 text-green-600 p-2 rounded-lg mr-2 md:mr-3">➕</span>
+                        <span class="mobile-text-sm">Registrar Novo Aluno</span>
+                    </h2>
+                    <form id="studentForm" class="space-y-3 md:space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+                            <input type="text" id="studentName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Matrícula</label>
+                                <input type="text" id="studentAge" required maxlength="10" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent touch-button" placeholder="Ex: 2024001234">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 md:col-span-3 md:grid-cols-2">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Série</label>
+                                    <select id="studentGrade" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent touch-button">
+                                        <option value="">Selecione...</option>
+                                        <option value="6º Ano">6º Ano</option>
+                                        <option value="7º Ano">7º Ano</option>
+                                        <option value="8º Ano">8º Ano</option>
+                                        <option value="9º Ano">9º Ano</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Turma</label>
+                                    <select id="studentClass" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent touch-button">
+                                        <option value="">Selecione...</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                        <option value="D">D</option>
+                                        <option value="E">E</option>
+                                        <option value="F">F</option>
+                                        <option value="G">G</option>
+                                        <option value="H">H</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-200 font-medium touch-button">
+                            Registrar Aluno
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Students List -->
+                <div class="bg-white rounded-lg shadow-md p-3 md:p-6 mobile-px-3">
+                    <h2 class="text-base md:text-xl font-bold text-gray-800 mb-3 md:mb-6 flex items-center mobile-text-base">
+                        <span class="bg-blue-100 text-blue-600 p-2 rounded-lg mr-2 md:mr-3">📋</span>
+                        <span class="mobile-text-sm">Lista de Alunos</span>
+                    </h2>
+                    <div class="mb-4 space-y-3">
+                        <div class="grid grid-cols-1 gap-3">
+                            <input type="text" id="filterStudentName" placeholder="Filtrar por nome..." class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent touch-button">
+                            <div class="grid grid-cols-2 gap-3">
+                                <select id="filterStudentGrade" class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent touch-button">
+                                    <option value="">Filtrar por série...</option>
+                                    <option value="6º Ano">6º Ano</option>
+                                    <option value="7º Ano">7º Ano</option>
+                                    <option value="8º Ano">8º Ano</option>
+                                    <option value="9º Ano">9º Ano</option>
+                                </select>
+                                <select id="filterStudentClass" class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent touch-button">
+                                    <option value="">Filtrar por turma...</option>
+                                    <option value="A">Turma A</option>
+                                    <option value="B">Turma B</option>
+                                    <option value="C">Turma C</option>
+                                    <option value="D">Turma D</option>
+                                    <option value="E">Turma E</option>
+                                    <option value="F">Turma F</option>
+                                    <option value="G">Turma G</option>
+                                    <option value="H">Turma H</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="clearStudentFilters()" class="text-sm text-blue-600 hover:text-blue-800 underline">
+                            Limpar todos os filtros
+                        </button>
+                    </div>
+                    <div id="studentsList" class="space-y-2 max-h-64 md:max-h-96 overflow-y-auto mobile-scroll">
+                        <!-- Students will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Grades Tab -->
+        <div id="gradesContent" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-8 mobile-single-col">
+                <!-- Add Grade Form -->
+                <div class="bg-white rounded-lg shadow-md p-3 md:p-6 mobile-px-3">
+                    <h2 class="text-base md:text-xl font-bold text-gray-800 mb-3 md:mb-6 flex items-center mobile-text-base">
+                        <span class="bg-yellow-100 text-yellow-600 p-2 rounded-lg mr-2 md:mr-3">🏆</span>
+                        <span class="mobile-text-sm">Registrar Pontos de Américas</span>
+                    </h2>
+                    <form id="gradeForm" class="space-y-3 md:space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Selecionar Aluno</label>
+                            <div class="relative">
+                                <input type="text" id="gradeStudentSearch" placeholder="Digite o nome do aluno..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" autocomplete="off">
+                                <input type="hidden" id="gradeStudent" required>
+                                <div id="studentDropdown" class="absolute z-10 w-full bg-white border border-gray-300 rounded-lg shadow-lg mt-1 max-h-48 overflow-y-auto hidden">
+                                    <!-- Student options will appear here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Disciplina</label>
+                            <select id="gradeSubject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                <option value="">Selecione a disciplina...</option>
+                                <option value="Matemática">Matemática</option>
+                                <option value="Português">Português</option>
+                                <option value="História">História</option>
+                                <option value="Geografia">Geografia</option>
+                                <option value="Ciências">Ciências</option>
+                                <option value="Inglês">Inglês</option>
+                                <option value="Educação Física">Educação Física</option>
+                                <option value="Artes">Artes</option>
+                                <option value="Ensino Religioso">Ensino Religioso</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Pontos (0-100)</label>
+                                <input type="number" id="gradeValue" required min="0" max="100" step="1" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent touch-button">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Categoria</label>
+                                <select id="gradePeriod" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent touch-button">
+                                    <option value="">Selecione...</option>
+                                    <option value="Participação">Participação</option>
+                                    <option value="Comportamento">Comportamento</option>
+                                    <option value="Entrega de Trabalhos">Entrega de Trabalhos</option>
+                                    <option value="Pontualidade">Pontualidade</option>
+                                    <option value="Entrega de Exercícios">Entrega de Exercícios</option>
+                                    <option value="Liderança">Liderança</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Observações (opcional)</label>
+                            <textarea id="gradeNotes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Comentários sobre o desempenho..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-yellow-600 text-white py-3 px-6 rounded-lg hover:bg-yellow-700 transition duration-200 font-medium touch-button">
+                            Registrar Pontos
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Grades List -->
+                <div class="bg-white rounded-lg shadow-md p-3 md:p-6 mobile-px-3">
+                    <h2 class="text-base md:text-xl font-bold text-gray-800 mb-3 md:mb-6 flex items-center mobile-text-base">
+                        <span class="bg-green-100 text-green-600 p-2 rounded-lg mr-2 md:mr-3">🏆</span>
+                        <span class="mobile-text-sm">Histórico de Pontos de Américas</span>
+                    </h2>
+                    <div class="mb-4 space-y-3">
+                        <div class="grid grid-cols-1 gap-3">
+                            <input type="text" id="filterStudent" placeholder="Filtrar por nome do aluno..." class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent touch-button">
+                            <div class="grid grid-cols-2 gap-3">
+                                <select id="filterGrade" class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent touch-button">
+                                    <option value="">Filtrar por série...</option>
+                                    <option value="6º Ano">6º Ano</option>
+                                    <option value="7º Ano">7º Ano</option>
+                                    <option value="8º Ano">8º Ano</option>
+                                    <option value="9º Ano">9º Ano</option>
+                                </select>
+                                <select id="filterClass" class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent touch-button">
+                                    <option value="">Filtrar por turma...</option>
+                                    <option value="A">Turma A</option>
+                                    <option value="B">Turma B</option>
+                                    <option value="C">Turma C</option>
+                                    <option value="D">Turma D</option>
+                                    <option value="E">Turma E</option>
+                                    <option value="F">Turma F</option>
+                                    <option value="G">Turma G</option>
+                                    <option value="H">Turma H</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="clearFilters()" class="text-sm text-blue-600 hover:text-blue-800 underline">
+                            Limpar todos os filtros
+                        </button>
+                    </div>
+                    <div id="gradesList" class="space-y-2 max-h-80 md:max-h-96 overflow-y-auto mobile-scroll">
+                        <!-- Grades will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="fixed top-4 left-4 right-4 md:left-auto md:right-4 md:w-auto bg-green-500 text-white px-4 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50">
+        <div class="flex items-center">
+            <span class="mr-2">✅</span>
+            <span id="successText">Operação realizada com sucesso!</span>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+        let grades = JSON.parse(localStorage.getItem('grades')) || [];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+            displayStudents();
+            displayGrades();
+            updateStudentSelects();
+        });
+
+        // Update current date
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('pt-BR', options);
+        }
+
+        // Tab navigation
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('[id$="Tab"]').forEach(btn => {
+                btn.className = 'px-6 py-4 text-gray-600 hover:text-blue-600 font-medium flex items-center space-x-2';
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Content').classList.remove('hidden');
+            document.getElementById(tabName + 'Content').classList.add('fade-in');
+            
+            // Add active class to selected tab button
+            document.getElementById(tabName + 'Tab').className = 'px-6 py-4 text-blue-600 border-b-2 border-blue-600 font-medium flex items-center space-x-2';
+        }
+
+        // Student management
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const student = {
+                id: Date.now(),
+                name: document.getElementById('studentName').value,
+                registration: document.getElementById('studentAge').value,
+                grade: document.getElementById('studentGrade').value,
+                class: document.getElementById('studentClass').value,
+                registrationDate: new Date().toLocaleDateString('pt-BR')
+            };
+            
+            students.push(student);
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            displayStudents();
+            updateStudentSelects();
+            this.reset();
+            showSuccess('Aluno registrado com sucesso!');
+        });
+
+        function displayStudents() {
+            const container = document.getElementById('studentsList');
+            const filterName = document.getElementById('filterStudentName').value.toLowerCase();
+            const filterGrade = document.getElementById('filterStudentGrade').value;
+            const filterClass = document.getElementById('filterStudentClass').value;
+            
+            let filteredStudents = students;
+            
+            // Apply all filters independently
+            filteredStudents = filteredStudents.filter(student => {
+                // Check name filter (if set)
+                if (filterName && !student.name.toLowerCase().includes(filterName)) {
+                    return false;
+                }
+                
+                // Check grade/series filter (if set)
+                if (filterGrade && student.grade !== filterGrade) {
+                    return false;
+                }
+                
+                // Check class filter (if set)
+                if (filterClass && student.class !== filterClass) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            if (filteredStudents.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">Nenhum aluno encontrado com os filtros aplicados.</p>';
+                return;
+            }
+            
+            container.innerHTML = filteredStudents.map(student => `
+                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition duration-200">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-800">${student.name}</h3>
+                            <p class="text-sm text-gray-600">${student.grade}${student.class} • Matrícula: ${student.registration}</p>
+                            <p class="text-xs text-gray-500">Registrado em: ${student.registrationDate}</p>
+                        </div>
+                        <button onclick="removeStudent(${student.id})" class="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded-lg text-sm font-medium transition duration-200 flex items-center space-x-1">
+                            <span>🗑️</span>
+                            <span>Excluir</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeStudent(id) {
+            const student = students.find(s => s.id === id);
+            const studentName = student ? student.name : 'este aluno';
+            const studentInfo = student ? `${student.name} (${student.grade}${student.class})` : 'este aluno';
+            
+            if (confirm(`⚠️ CONFIRMAÇÃO DE EXCLUSÃO ⚠️\n\nVocê tem certeza que deseja excluir o aluno:\n${studentInfo}\nMatrícula: ${student ? student.registration : 'N/A'}\n\n❌ ATENÇÃO: Esta ação não pode ser desfeita!\n\n✅ Clique em OK para confirmar a exclusão\n❌ Clique em Cancelar para manter o aluno`)) {
+                students = students.filter(student => student.id !== id);
+                localStorage.setItem('students', JSON.stringify(students));
+                displayStudents();
+                updateStudentSelects();
+                showSuccess(`✅ Aluno ${studentName} foi excluído do sistema com sucesso!`);
+            }
+        }
+
+
+
+        // Grade management
+        document.getElementById('gradeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const grade = {
+                id: Date.now(),
+                studentId: document.getElementById('gradeStudent').value,
+                subject: document.getElementById('gradeSubject').value,
+                value: parseFloat(document.getElementById('gradeValue').value),
+                period: document.getElementById('gradePeriod').value,
+                notes: document.getElementById('gradeNotes').value,
+                date: new Date().toLocaleDateString('pt-BR')
+            };
+            
+            grades.push(grade);
+            localStorage.setItem('grades', JSON.stringify(grades));
+            
+            displayGrades();
+            this.reset();
+            showSuccess('Pontos registrados com sucesso!');
+        });
+
+        function displayGrades() {
+            const container = document.getElementById('gradesList');
+            const filterStudent = document.getElementById('filterStudent').value.toLowerCase();
+            const filterGrade = document.getElementById('filterGrade').value;
+            const filterClass = document.getElementById('filterClass').value;
+            
+            let filteredGrades = grades;
+            
+            // Apply all filters independently - each filter narrows down the results
+            filteredGrades = filteredGrades.filter(grade => {
+                const student = students.find(s => s.id == grade.studentId);
+                if (!student) return false;
+                
+                // Check student name filter (if set)
+                if (filterStudent && !student.name.toLowerCase().includes(filterStudent)) {
+                    return false;
+                }
+                
+                // Check grade/series filter (if set)
+                if (filterGrade && student.grade !== filterGrade) {
+                    return false;
+                }
+                
+                // Check class filter (if set)
+                if (filterClass && student.class !== filterClass) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            if (filteredGrades.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">Nenhum ponto registrado ainda.</p>';
+                return;
+            }
+
+            // Calculate total points per student
+            const studentTotals = {};
+            filteredGrades.forEach(grade => {
+                if (!studentTotals[grade.studentId]) {
+                    studentTotals[grade.studentId] = 0;
+                }
+                studentTotals[grade.studentId] += grade.value;
+            });
+
+            // Group grades by student
+            const gradesByStudent = {};
+            filteredGrades.forEach(grade => {
+                if (!gradesByStudent[grade.studentId]) {
+                    gradesByStudent[grade.studentId] = [];
+                }
+                gradesByStudent[grade.studentId].push(grade);
+            });
+
+            let html = '';
+            
+            // Display each student's grades with total
+            Object.keys(gradesByStudent).forEach(studentId => {
+                const student = students.find(s => s.id == studentId);
+                const studentGrades = gradesByStudent[studentId];
+                const totalPoints = studentTotals[studentId];
+                const totalColor = totalPoints >= 400 ? 'text-green-600' : totalPoints >= 200 ? 'text-yellow-600' : 'text-red-600';
+                
+                html += `
+                    <div class="border-2 border-blue-200 rounded-lg p-4 mb-4 bg-blue-50">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-bold text-gray-800">${student ? student.name : 'Aluno não encontrado'}</h3>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-600">Total de Pontos:</p>
+                                <p class="text-2xl font-bold ${totalColor}">🏆 ${totalPoints} pts</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                `;
+                
+                studentGrades.forEach(grade => {
+                    const gradeColor = grade.value >= 80 ? 'text-green-600' : grade.value >= 50 ? 'text-yellow-600' : 'text-red-600';
+                    html += `
+                        <div class="bg-white border border-gray-200 rounded-lg p-3 hover:shadow-md transition duration-200">
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-600">${grade.subject} • ${grade.period}</p>
+                                    <p class="text-lg font-bold ${gradeColor}">🏆 ${grade.value} pontos</p>
+                                    <p class="text-xs text-gray-500">Registrado em: ${grade.date}</p>
+                                    ${grade.notes ? `<p class="text-sm text-gray-700 mt-2 italic">"${grade.notes}"</p>` : ''}
+                                    <div class="mt-3 flex flex-wrap gap-2">
+                                        ${grade.americaUsed ? 
+                                            `<div class="bg-red-600 text-white px-3 py-1 rounded-lg text-xs font-medium flex items-center space-x-1">
+                                                <span>✅</span>
+                                                <span>América Usada em ${grade.americaUsedDate}</span>
+                                            </div>` :
+                                            `<button onclick="useAmerica(${grade.id})" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-lg text-xs font-medium transition duration-200 flex items-center space-x-1 touch-button">
+                                                <span>🇺🇸</span>
+                                                <span>América Usada</span>
+                                            </button>`
+                                        }
+                                    </div>
+                                </div>
+                                <button onclick="removeGrade(${grade.id})" class="text-red-500 hover:text-red-700 p-1 touch-button">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function removeGrade(id) {
+            if (confirm('Tem certeza que deseja remover estes pontos?')) {
+                grades = grades.filter(grade => grade.id !== id);
+                localStorage.setItem('grades', JSON.stringify(grades));
+                displayGrades();
+                showSuccess('Pontos removidos com sucesso!');
+            }
+        }
+
+        function useAmerica(gradeId) {
+            const grade = grades.find(g => g.id === gradeId);
+            const student = students.find(s => s.id == grade.studentId);
+            
+            if (grade && student) {
+                const confirmMessage = `🇺🇸 USAR AMÉRICA 🇺🇸\n\nAluno: ${student.name}\nPontos: ${grade.value}\nDisciplina: ${grade.subject}\nCategoria: ${grade.period}\n\n✅ Confirmar que esta América foi usada?\n\n⚠️ Esta ação registrará o uso da América no sistema.`;
+                
+                if (confirm(confirmMessage)) {
+                    // Mark the grade as used
+                    grade.americaUsed = true;
+                    grade.americaUsedDate = new Date().toLocaleDateString('pt-BR');
+                    
+                    // Save to localStorage
+                    localStorage.setItem('grades', JSON.stringify(grades));
+                    
+                    // Refresh display
+                    displayGrades();
+                    
+                    showSuccess(`🇺🇸 América de ${student.name} foi marcada como usada!`);
+                }
+            }
+        }
+
+        // Update student selects
+        function updateStudentSelects() {
+            // Setup student search functionality
+            setupStudentSearch();
+        }
+
+        // Setup student search with dropdown
+        function setupStudentSearch() {
+            const searchInput = document.getElementById('gradeStudentSearch');
+            const hiddenInput = document.getElementById('gradeStudent');
+            const dropdown = document.getElementById('studentDropdown');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                if (searchTerm.length === 0) {
+                    dropdown.classList.add('hidden');
+                    hiddenInput.value = '';
+                    return;
+                }
+                
+                const filteredStudents = students.filter(student => 
+                    student.name.toLowerCase().includes(searchTerm)
+                );
+                
+                if (filteredStudents.length === 0) {
+                    dropdown.innerHTML = '<div class="px-4 py-2 text-gray-500">Nenhum aluno encontrado</div>';
+                    dropdown.classList.remove('hidden');
+                    hiddenInput.value = '';
+                    return;
+                }
+                
+                dropdown.innerHTML = filteredStudents.map(student => `
+                    <div class="px-4 py-2 hover:bg-yellow-50 cursor-pointer border-b border-gray-100 last:border-b-0" 
+                         onclick="selectStudent(${student.id}, '${student.name}', '${student.grade}${student.class}')">
+                        <div class="font-medium text-gray-800">${student.name}</div>
+                        <div class="text-sm text-gray-600">${student.grade}${student.class} • Matrícula: ${student.registration}</div>
+                    </div>
+                `).join('');
+                
+                dropdown.classList.remove('hidden');
+                hiddenInput.value = '';
+            });
+            
+            // Hide dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+        }
+        
+        // Select student from dropdown
+        function selectStudent(id, name, gradeClass) {
+            document.getElementById('gradeStudentSearch').value = `${name} (${gradeClass})`;
+            document.getElementById('gradeStudent').value = id;
+            document.getElementById('studentDropdown').classList.add('hidden');
+        }
+
+        // Filter grades by student, grade, and class
+        document.getElementById('filterStudent').addEventListener('input', displayGrades);
+        document.getElementById('filterGrade').addEventListener('change', displayGrades);
+        document.getElementById('filterClass').addEventListener('change', displayGrades);
+        
+        // Filter students by name, grade, and class
+        document.getElementById('filterStudentName').addEventListener('input', displayStudents);
+        document.getElementById('filterStudentGrade').addEventListener('change', displayStudents);
+        document.getElementById('filterStudentClass').addEventListener('change', displayStudents);
+        
+        // Clear all filters function
+        function clearFilters() {
+            document.getElementById('filterStudent').value = '';
+            document.getElementById('filterGrade').value = '';
+            document.getElementById('filterClass').value = '';
+            displayGrades();
+        }
+        
+        // Clear student filters function
+        function clearStudentFilters() {
+            document.getElementById('filterStudentName').value = '';
+            document.getElementById('filterStudentGrade').value = '';
+            document.getElementById('filterStudentClass').value = '';
+            displayStudents();
+        }
+
+        // Success message
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            const successText = document.getElementById('successText');
+            
+            successText.textContent = message;
+            successDiv.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                successDiv.classList.add('translate-x-full');
+            }, 3000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9875f9912060f63a',t:'MTc1OTI1ODk0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
